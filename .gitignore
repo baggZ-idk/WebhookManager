@@ -1,0 +1,6 @@
+Build.bat
+.vs
+.git
+.gitattributes
+/WebhookManager/bin
+/WebhookManager/obj
