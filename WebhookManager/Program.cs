@@ -1,10 +1,5 @@
-using System;
-using System.Drawing;
-using System.Net.Http;
 using System.Text;
 using System.Text.Json;
-using System.Threading.Tasks;
-using System.Windows.Forms;
 
 namespace WebhookManager
 {
@@ -34,18 +29,15 @@ namespace WebhookManager
             Page.Spam.Click += async (sender, e) =>
             {
                 Spamming = !Spamming;
-
-                if (Spamming)
-                    Page.Spam.BackColor = Color.FromArgb(64, 0, 0);
-                else
-                    Page.Spam.BackColor = Color.FromArgb(64, 64, 64);
+                Page.Spam.BackColor = Spamming ? Color.FromArgb(64, 0, 0) : Color.FromArgb(64, 64, 64);
 
                 while (Spamming)
                 {
                     await SendMessageAsync();
-                    await Task.Delay(1000); // 1 second between messages
+                    await Task.Delay(500);
                 }
             };
+
         }
 
         private static async void SendMessage(object sender, EventArgs e)
@@ -58,23 +50,26 @@ namespace WebhookManager
             string webhookUrl = Page.URL.Text;
             string message = Page.Message.Text;
 
-            if (string.IsNullOrWhiteSpace(webhookUrl) || string.IsNullOrWhiteSpace(message))
+            try
             {
-                MessageBox.Show("Please enter a webhook URL and a message");
-                Spamming = false;
-                return;
+                using (HttpClient client = new HttpClient())
+                {
+                    var payloadObj = new { content = message };
+                    string payload = JsonSerializer.Serialize(payloadObj);
+                    var content = new StringContent(payload, Encoding.UTF8, "application/json");
+
+                    HttpResponseMessage response = await client.PostAsync(webhookUrl, content);
+
+                    if (!response.IsSuccessStatusCode)
+                        MessageBox.Show($"Failed: {response.StatusCode}");
+                }
             }
-
-            using (HttpClient client = new HttpClient())
+            catch
             {
-                var payloadObj = new { content = message };
-                string payload = JsonSerializer.Serialize(payloadObj);
-                var content = new StringContent(payload, Encoding.UTF8, "application/json");
-
-                HttpResponseMessage response = await client.PostAsync(webhookUrl, content);
-
-                if (!response.IsSuccessStatusCode)
-                    MessageBox.Show($"Failed: {response.StatusCode}");
+                Spamming = false;
+                Page.Spam.BackColor = Color.FromArgb(64, 64, 64);
+                MessageBox.Show("Please enter a valid webhook URL and a message");
+                return;
             }
         }
     }
