@@ -1,34 +1,31 @@
 using System.Reflection;
 
-namespace WebhookManager
+namespace Tool
 {
-    public partial class Webhook : Form
+    public partial class WebhookUI : Form
     {
-        public Webhook()
+        public WebhookUI()
         {
             InitializeComponent();
 
             var assembly = Assembly.GetExecutingAssembly();
-            using (Stream stream = assembly.GetManifestResourceStream("WebhookManager.icon.ico"))
+            using (Stream stream = assembly.GetManifestResourceStream("Tool.icon.ico"))
             {
                 if (stream != null)
                 {
                     Icon = new Icon(stream);
-                }
-                else
-                {
-                    MessageBox.Show("Fuck");
                 }
             }
         }
 
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Webhook));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(WebhookUI));
             URL = new TextBox();
             Message = new RichTextBox();
             Spam = new Button();
             Send = new Button();
+            Delete = new Button();
             SuspendLayout();
             // 
             // URL
@@ -39,7 +36,7 @@ namespace WebhookManager
             URL.ForeColor = Color.White;
             URL.Location = new Point(12, 12);
             URL.Name = "URL";
-            URL.Size = new Size(376, 20);
+            URL.Size = new Size(500, 20);
             URL.TabIndex = 0;
             URL.Text = "Webhook";
             // 
@@ -65,9 +62,9 @@ namespace WebhookManager
             Spam.FlatStyle = FlatStyle.Flat;
             Spam.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             Spam.ForeColor = Color.White;
-            Spam.Location = new Point(269, 45);
+            Spam.Location = new Point(269, 112);
             Spam.Name = "Spam";
-            Spam.Size = new Size(119, 61);
+            Spam.Size = new Size(244, 76);
             Spam.TabIndex = 2;
             Spam.Text = "Spam";
             Spam.UseVisualStyleBackColor = false;
@@ -78,25 +75,41 @@ namespace WebhookManager
             Send.FlatAppearance.BorderSize = 0;
             Send.FlatStyle = FlatStyle.Flat;
             Send.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            Send.Location = new Point(269, 112);
+            Send.Location = new Point(269, 45);
             Send.Name = "Send";
-            Send.Size = new Size(119, 76);
+            Send.Size = new Size(119, 61);
             Send.TabIndex = 3;
             Send.Text = "Send";
             Send.UseVisualStyleBackColor = false;
             // 
-            // Webhook
+            // Delete
+            // 
+            Delete.BackColor = Color.FromArgb(64, 64, 64);
+            Delete.Cursor = Cursors.Hand;
+            Delete.FlatAppearance.BorderSize = 0;
+            Delete.FlatStyle = FlatStyle.Flat;
+            Delete.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            Delete.ForeColor = Color.White;
+            Delete.Location = new Point(394, 45);
+            Delete.Name = "Delete";
+            Delete.Size = new Size(119, 61);
+            Delete.TabIndex = 4;
+            Delete.Text = "Delete";
+            Delete.UseVisualStyleBackColor = false;
+            // 
+            // WebhookUI
             // 
             BackColor = Color.FromArgb(32, 32, 32);
-            ClientSize = new Size(400, 200);
+            ClientSize = new Size(522, 200);
+            Controls.Add(Delete);
             Controls.Add(Send);
             Controls.Add(Spam);
             Controls.Add(Message);
             Controls.Add(URL);
             ForeColor = Color.White;
             Icon = (Icon)resources.GetObject("$this.Icon");
-            Name = "Webhook";
-            Text = "Webhook Manager";
+            Name = "WebhookUI";
+            Text = "baggZ Tool | Webhook Manager";
             ResumeLayout(false);
             PerformLayout();
         }
@@ -109,5 +122,6 @@ namespace WebhookManager
         public RichTextBox Message;
         public Button Spam;
         public Button Send;
+        public Button Delete;
     }
 }

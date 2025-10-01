@@ -7,10 +7,11 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
     <PackageIcon>icon.ico</PackageIcon>
-    <StartupObject>WebhookManager.Program</StartupObject>
+    <StartupObject>Tool.Program</StartupObject>
     <SupportedOSPlatformVersion>10.0.26100.0</SupportedOSPlatformVersion>
     <ApplicationIcon>icon.ico</ApplicationIcon>
     <NoWin32Manifest>true</NoWin32Manifest>
+    <Configurations>Debug;Release;Publish</Configurations>
   </PropertyGroup>
 	
   <PropertyGroup>
@@ -25,7 +26,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Update="Webhook Manager.resx">
+    <EmbeddedResource Update="WebhookUI.resx">
       <Generator></Generator>
     </EmbeddedResource>
   </ItemGroup>

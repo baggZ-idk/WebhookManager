@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace WebhookManager {
+namespace Tool {
 
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -19,7 +19,7 @@ namespace WebhookManager {
         public static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
-                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("WebhookManager.Webhook Manager", typeof(Webhook_Manager).Assembly);
+                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("Tool.WebhookUI Webhook", typeof(Webhook_Manager).Assembly);
                     resourceMan = temp;
                 }
                 return resourceMan;
