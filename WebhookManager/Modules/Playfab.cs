@@ -75,18 +75,14 @@ namespace Tool
                 {
                     return true;
                 }
-                else if (response.StatusCode == System.Net.HttpStatusCode.TooManyRequests)
-                {
-                    await Task.Delay(5000);
-                    return true;
-                }
-                else
+                else if (response.StatusCode != System.Net.HttpStatusCode.TooManyRequests)
                 {
                     Spamming = false;
                     Page.Spam.BackColor = Color.FromArgb(64, 64, 64);
                     MessageBox.Show("Please enter a valid Title ID");
                     return false;
                 }
+                return true;
             }
         }
     }
